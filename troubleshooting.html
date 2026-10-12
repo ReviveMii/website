@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troubleshooting | RiiviveTube | ReviveMii</title>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <meta name="description" content="Troubleshooting guide for RiiviveTube - Solutions for common problems with YouTube on your Wii.">
+</head>
+<body>
+  <div id="loadicon" style="display:none;  width:40px; height:40px; position:fixed;top:8px;left:8px; overflow:hidden;z-index:1050;">
+    <img src="/assets/wiiloading.gif" style="display:flex;  width:40px; height:40px;" id="wiiring" alt="">
+  </div>
+  <header onload="stoploading();">
+    <div class="logo-container">
+      <a onclick="startloading();" href="/index.html" class="logo" style="text-decoration: none">
+        <img src="/favicon.ico" alt="ReviveMii Logo" class="logo-img" style="text-decoration: none">
+        <span>ReviveMii</span>
+      </a>
+    </div>
+    <nav>
+      <a onclick="startloading();" href="/index.html">Home</a>
+      <a onclick="startloading();" href="/projects.html">Projects</a>
+      <a onclick="startloading();" href="/about.html">About</a>
+    </nav>
+  </header>
+
+  <br><br><br><br>
+
+  <div id="cookiePopup" style="position: fixed; bottom: 0; left: 0; right: 0; background-color: #333; color: white; padding: 15px; text-align: center; font-size: 16px; z-index: 1000; display: none;">
+    This website uses cookies.
+    <button onclick="acceptCookies()" style="background-color: #4CAF50; color: white; border: none; padding: 10px 20px; cursor: pointer; font-size: 14px; margin-left: 20px;">Accept</button>
+  </div>
+
+  <section class="project-hero" id="p" style="margin-bottom:-34px;">
+    <div class="container">
+      <h1>Troubleshooting</h1>
+      <p>Solutions for common problems</p>
+    </div>
+  </section>
+
+  <hr style="position:relative; top:20px; width:95%; margin:auto;">
+
+  <section class="project-details">
+    <div class="container">
+      <div class="project-description">
+        <h2>Troubleshooting Guide</h2>
+        <p>Having issues with our projects? Find solutions to common problems below. If your issue isn't listed, feel free to join our <a href="https://revivemii.xyz/discord" target="_blank" onclick="startloading();">Discord</a> for support.</p>
+      </div>
+
+      <div class="project-features">
+        <h2 id="riivivetube-wad-installation-failed">RiiviveTube WAD Installation Failed</h2>
+        <p><strong>Problem:</strong> The WAD won't install or you get an error from the WAD Manager.</p>
+        <ul>
+          <li>• Make sure you're using a <strong>compatible WAD Manager</strong> (try <a href="https://wii.hacks.guide/yawmme" target="_blank" onclick="startloading();">YAWM ModMii Edition</a>)</li>
+          <li>• Verify you downloaded the <strong>correct WAD for your region</strong> (Europe, USA, or Japan)</li>
+          <li>• If you have the original YouTube channel installed, uninstall it before installing RiiviveTube</li>
+          <li>• Ensure your Wii has <strong>enough free space</strong> in internal memory</li>
+          <li>• If using a pre-patched WAD doesn't work, try <strong>patching your own WAD</strong> with our <a href="https://github.com/ReviveMii/ReviveMiiPatcher" target="_blank" onclick="startloading();">patcher tool</a></li>
+        </ul>
+
+        <h2 style="margin-top: 10px" id="riivivetube-wont-load">RiiviveTube Won't Load</h2>
+        <p><strong>Problem:</strong> The YouTube channel launches but shows an error or blank screen.</p>
+        <ul>
+          <li>• Check the <a href="https://status.revivemii.xyz" target="_blank" onclick="startloading();">Status Page</a></li>
+          <li>• Check your <strong>internet connection</strong> on your Wii</li>
+          <li>• Try <strong>restarting the Wii</strong></li>
+          <li>• Check the <a href="https://assetscdn.revivemii.xyz/hello.html" target="_blank" onclick="startloading();">AssetsCDN Hello Page (if this page fails to load, then RiiviveTube is probably also offline)</a></li>
+          <li>• Go to <strong>System Settings → Internet → Connection Settings</strong> and verify connectivity</li>
+          <li>• Reinstall the WAD</li>
+          <li>• Make sure your Wii is <strong>properly modded</strong> with Homebrew Channel installed</li>
+        </ul>
+
+        <h2 style="margin-top: 10px" id="riivivetube-videos-wont-play-or-crash">RiiviveTube Videos Won't Play or Crash</h2>
+        <p><strong>Problem:</strong> Videos won't start playing or the app crashes when selecting a video.</p>
+        <ul>
+          <li>• Try <strong>clearing the YouTube Save-Data</strong> (Data Management → Save Data → Wii → YouTube → Erase)</li>
+          <a href="/assets/savedata.gif" onclick="startloading();" target="_blank"><img src="/assets/savedata.gif" style="margin-top: 10px; margin-down: 10px;"></a>
+          <li>• Livestreams and age-restricted videos aren't supported. Please try a <strong>different video</strong></li>
+          <li>• Make sure you have <strong>enough free memory</strong> (try freeing up space)</li>
+          <li>• Expect longer loading times for videos over 30 minutes</li>
+          <li>• Try <strong>restarting the YouTube channel</strong> and attempting to play again</li>
+        </ul>
+
+        <h2 style="margin-top: 10px" id="riivivetube-patching-errors">RiiviveTube Patching Errors</h2>
+        <p><strong>Problem:</strong> Errors occur during WAD patching or installation process.</p>
+        <ul>
+          <li>• <strong>Re-download the patcher</strong> from <a href="https://github.com/ReviveMii/ReviveMiiPatcher" target="_blank" onclick="startloading();">GitHub</a></li>
+          <li>• Try <strong>downloading from NUS</strong> if your own dumped WAD is not working.</li>
+          <li>• Try using a <strong>different computer</strong> to patch the WAD</li>
+          <li>• Make sure you're using <strong>Python 3.11 or higher</strong> (if patching manually)</li>
+          <li>• Disable <strong>antivirus software temporarily</strong>, it may interfere with patching</li>
+        </ul>
+
+        <h2 style="margin-top: 10px" id="riivivetube-playback-problems">RiiviveTube Playback Problems</h2>
+        <p><strong>Problem:</strong> Videos load slowly, buffer constantly, or disconnect frequently.</p>
+        <ul>
+          <li>• Try <strong><a href="https://github.com/ReviveMii/riivivetube#hosting-your-own-instance" target="_blank" onclick="startloading();">hosting your own RiiviveTube instance</a></strong></li>
+          <li>• Go to <strong>System Settings → Internet → Connection Settings</strong> and test connection</li>
+        </ul>
+
+        <h2 style="margin-top: 10px" id="riivivetube-crashes">RiiviveTube YouTube Channel Crashes or Freezes</h2>
+        <p><strong>Problem:</strong> The YouTube channel constantly crashes, freezes, or becomes unresponsive.</p>
+        <ul>
+          <li>• This bug is currently not fixable, <strong>try restarting the channel or try <a href="https://revivemii.xyz/brewtube" target="_blank" onclick="startloading();">Brewtube (in early development)</a></strong></li>
+        </ul>
+
+
+        <h2 style="margin-top: 10px" id="riivivetube-patching-tutorial">Patching Your Own RiiviveTube WAD</h2>
+        <a href="/assets/patcher.gif" onclick="startloading();" target="_blank"><img src="/assets/patcher.gif" style="margin-top: 10px; margin-down: 10px;"></a>
+        <p><strong>Problem:</strong> You want to patch your own YouTube WAD but don't know how.</p>
+        <p><strong>Requirements:</strong></p>
+        <ul>
+          <li>• Original YouTube WAD file (from your Wii backup)</li>
+          <li>• Python 3.11 or higher installed</li>
+          <li>• Our <a href="https://github.com/ReviveMii/ReviveMiiPatcher" target="_blank" onclick="startloading();">ReviveMii Patcher</a></li>
+        </ul>
+        <p><strong>Steps:</strong></p>
+        <ul>
+          <li>• 1. Download the patcher from the GitHub releases and unpack the ZIP</li>
+          <li>• 2. Run 'pip install requests libWiiPy PyQt5' and 'python3 main.py'</li>
+          <li>• 3. Select your Region (and if you are running your own Instance, your Instance URL)</li>
+          <li>• 4. Click Patch</li>
+          <li>• 5. Install the patched WAD using your WAD Manager</li>
+        </ul>
+
+        <h2 style="margin-top: 10px" id="still-having-issues">Still Having Issues?</h2>
+        <p><strong style="color:#ff4a4a;">If none of the above solutions work, join our Discord community to report bugs and get direct help from the team:</strong></p>
+        <p style="text-align: center; margin-top: 15px;">
+        <iframe style="margin-top:10px" src="https://discord.com/widget?id=1302694379299016764&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+        </p>
+
+        <hr style="margin-top:10px;">
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 ReviveMii</p>
+    <p onclick="startloading();"><a href="/privacy.html">Privacy Policy</a></p>
+    <p onclick="startloading();"><a href="/discord">Discord</a></p>
+    <p onclick="startloading();"><a href="https://github.com/ReviveMii">GitHub</a></p>
+    <p onclick="startloading();"><a href="https://www.youtube.com/@ReviveMii">YouTube</a></p>
+  </footer>
+
+  <script src="https://assetscdn.revivemii.xyz/misc/wii/cursor.js"></script>
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/docs.js"></script>
+
+</body>
+</html>

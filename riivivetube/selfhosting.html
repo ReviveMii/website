@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Hosting | RiiviveTube | ReviveMii</title>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <meta name="description" content="Guide to self-hosting RiiviveTube - Run your own YouTube server for the Wii.">
+</head>
+<body>
+  <div id="loadicon" style="display:none;  width:40px; height:40px; position:fixed;top:8px;left:8px; overflow:hidden;z-index:1050;">
+    <img src="/assets/wiiloading.gif" style="display:flex;  width:40px; height:40px;" id="wiiring" alt="">
+  </div>
+  <header onload="stoploading();">
+    <div class="logo-container">
+      <a onclick="startloading();" href="/index.html" class="logo" style="text-decoration: none">
+        <img src="/favicon.ico" alt="ReviveMii Logo" class="logo-img" style="text-decoration: none">
+        <span>ReviveMii</span>
+      </a>
+    </div>
+    <nav>
+      <a onclick="startloading();" href="/index.html">Home</a>
+      <a onclick="startloading();" href="/projects.html">Projects</a>
+      <a onclick="startloading();" href="/about.html">About</a>
+    </nav>
+  </header>
+
+  <br><br><br><br>
+
+  <div id="cookiePopup" style="position: fixed; bottom: 0; left: 0; right: 0; background-color: #333; color: white; padding: 15px; text-align: center; font-size: 16px; z-index: 1000; display: none;">
+    This website uses cookies.
+    <button onclick="acceptCookies()" style="background-color: #4CAF50; color: white; border: none; padding: 10px 20px; cursor: pointer; font-size: 14px; margin-left: 20px;">Accept</button>
+  </div>
+
+  <section class="project-hero" id="p" style="margin-bottom:-34px;">
+    <div class="container">
+      <h1>Self-Hosting RiiviveTube</h1>
+      <p>Run your own YouTube server for the Wii</p>
+    </div>
+  </section>
+
+  <hr style="position:relative; top:20px; width:95%; margin:auto;">
+
+  <section class="project-details">
+    <div class="container">
+      <div class="project-description">
+        <h2>Self-Hosting Guide</h2>
+        <p>Host your own RiiviveTube instance and have full control over your server. This guide will walk you through the installation and setup process. Join our <a href="https://revivemii.xyz/discord" target="_blank" onclick="startloading();">Discord</a> if you need additional support.</p>
+      </div>
+    <video src="https://assetscdn.revivemii.xyz/media/selfhostguide/video-h264.mp4" controls autoplay muted style="width: 70%;"></video>
+      <div class="project-features">
+        <h2 style="margin-top: 10px;">System Requirements</h2>
+        <p><strong>Operating System:</strong> Linux (Ubuntu 20.04+ recommended). While running this on Windows may work, it is not supported.</p>
+        <ul>
+          <li>• <strong>ffmpeg</strong> - for video conversion</li>
+          <li>• <strong>git</strong> - for cloning the repository</li>
+          <li>• <strong>Python 3</strong> (3.11+) with pip</li>
+          <li>• <strong>Java OpenJDK 21</strong> or higher</li>
+          <li>• <strong>4GB RAM</strong> minimum (8GB+ recommended)</li>
+        </ul>
+
+        <h2 style="margin-top: 10px">Installation Steps</h2>
+        <p><strong>Step 1: Update system and install dependencies</strong></p>
+        <ul>
+          <li>• Run the following commands on your Linux system:</li>
+        </ul>
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; border-left: 4px solid #4CAF50;">sudo apt update && sudo apt upgrade -y
+sudo apt install -y python3 python3-pip git ffmpeg openjdk-21-jdk-headless</pre>
+
+        <p style="margin-top: 20px;"><strong>Step 2: Clone the repository</strong></p>
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; border-left: 4px solid #4CAF50;">git clone https://github.com/ReviveMii/riivivetube && cd riivivetube</pre>
+
+        <p style="margin-top: 20px;"><strong>Step 3: Run the setup script</strong></p>
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; border-left: 4px solid #4CAF50;">bash scripts/setupInstance.sh</pre>
+
+        <p style="margin-top: 20px;"><strong>Step 4: Install Python dependencies</strong></p>
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; border-left: 4px solid #4CAF50;">pip install -r requirements.txt</pre>
+
+        <p style="margin-top: 20px;"><strong>Step 5: Start the server</strong></p>
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; border-left: 4px solid #4CAF50;">python3 main.py</pre>
+        <p>The server will run on port <strong>5005</strong> by default. You can <a href="#custom-port">change the port here</a>.</p>
+
+        <h2 style="margin-top: 10px">Patching Your WAD</h2>
+        <p>Use the <a href="https://github.com/ReviveMii/ReviveMiiPatcher" target="_blank" onclick="startloading();">ReviveMii Patcher</a> tool:</p>
+        <ul>
+          <li>• Download the patcher from the <a href="https://github.com/ReviveMii/ReviveMiiPatcher/releases" target="_blank" onclick="startloading();">GitHub releases</a> and extract it</li>
+          <li>• Run the patcher GUI: <code style="background-color: #2d2d2d; padding: 2px 6px; border-radius: 3px;">python3 main.py</code></li>
+          <li>• Select your console region (Europe, USA, or Japan)</li>
+          <li>• Enter your instance URL (e.g., <code style="background-color: #2d2d2d; padding: 2px 6px; border-radius: 3px;">http://192.168.xxx.xxx:5005</code>)</li>
+          <li>• Click Patch to generate the patched WAD</li>
+          <li>• Install the patched WAD using your WAD Manager</li>
+        </ul>
+
+        <h2 style="margin-top: 10px">Avoiding YouTube IP Blocking</h2>
+        <p><strong>Problem:</strong> YouTube may block or rate-limit your server IP.</p>
+        <p><strong>Solution:</strong> Use a cookies.txt file to authenticate requests:</p>
+        <ul>
+          <li>• Follow the <a href="https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp" target="_blank" onclick="startloading();">yt-dlp documentation</a> to generate a cookies.txt file</li>
+          <li>• Place the cookies.txt file in the RiiviveTube directory</li>
+          <li>• The application will automatically use the cookies for all requests</li>
+          <li>• <strong>You may need to install a JS runtime to use cookies. Please follow the <a href="https://github.com/yt-dlp/yt-dlp/wiki/EJS" target="_blank" onclick="startloading();">yt-dlp documentation</a> to install a JS runtime</strong></li>
+
+        </ul>
+
+        <h2 style="margin-top: 10px">Troubleshooting</h2>
+
+        <p id="port-already-in-use"><strong>Port already in use</strong></p>
+        <p>If port 5005 is already in use, either kill the process using that port or <a href="#custom-port">change the port</a>.</p>
+
+        <p style="margin-top: 10px;" id="ffmpeg-not-found"><strong>ffmpeg not found</strong></p>
+        <p>Ensure ffmpeg is installed and in your PATH. Verify with:</p>
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; border-left: 4px solid #4CAF50;">which ffmpeg</pre>
+        <ul style="list-style-type:none"><li>Download ffmpeg <a href="https://ffmpeg.org/download.html" target="_blank" onclick="startloading();">here</a></li></ul>
+
+        <p style="margin-top: 10px;" id="java-not-found"><strong>Java not found</strong></p>
+        <p>Check if OpenJDK 21 is installed correctly:</p>
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; border-left: 4px solid #4CAF50;">java -version</pre>
+        <ul style="list-style-type:none"><li>Download Java <a href="https://adoptium.net/temurin/releases/" target="_blank" onclick="startloading();">here</a>. Install the .msi file, if using Windows</li></ul>
+
+        <p style="margin-top: 10px;" id="server-fails-to-start"><strong>Server fails to start</strong></p>
+        <p>Check the error messages and ensure all dependencies are properly installed. Try updating pip and requirements:</p>
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; border-left: 4px solid #4CAF50;">pip install --upgrade -r requirements.txt</pre>
+        <ul style="list-style-type:none"><li>Join our <a href="https://revivemii.xyz/discord" target="_blank" onclick="startloading();">Discord</a> for support.</li></ul>
+
+
+        <h2 style="margin-top: 10px" id="advanced-configuration">Advanced Configuration</h2>
+        <p id="custom-port"><strong>Custom Port</strong></p>
+        <p>To run RiiviveTube on a different port, edit the main.py file and rerun the setup script</p>
+
+        <p style="margin-top: 10px;" id="running-as-a-service"><strong>Running as a Service</strong></p>
+        <p>To run RiiviveTube as a systemd service, create a service file at <code style="background-color: #2d2d2d; padding: 2px 6px; border-radius: 3px;">/etc/systemd/system/riivivetube.service</code>:</p>
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; border-left: 4px solid #4CAF50;">[Unit]
+Description=RiiviveTube YouTube Server
+After=network.target
+
+[Service]
+Type=simple
+User=youruser
+WorkingDirectory=/path/to/riivivetube
+ExecStart=/usr/bin/python3 main.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target</pre>
+
+        <p style="margin-top: 10px;">Then enable and start it:</p>
+        <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; border-left: 4px solid #4CAF50;">sudo systemctl daemon-reload
+sudo systemctl enable riivivetube
+sudo systemctl start riivivetube</pre>
+
+        <h2 style="margin-top: 10px">Useful Links</h2>
+        <ul>
+          <li>• <a href="https://github.com/ReviveMii/riivivetube" target="_blank" onclick="startloading();">RiiviveTube GitHub Repository</a></li>
+          <li>• <a href="https://github.com/ReviveMii/ReviveMiiPatcher" target="_blank" onclick="startloading();">ReviveMii Patcher Tool</a></li>
+          <li>• <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" onclick="startloading();">yt-dlp Documentation</a></li>
+          <li>• <a href="https://ffmpeg.org/" target="_blank" onclick="startloading();">FFmpeg Official Site</a></li>
+          <li>• <a href="https://wii.guide" target="_blank" onclick="startloading();">Wii Modding Guide</a></li>
+        </ul>
+
+        <h2 style="margin-top: 10px">Still Having Issues?</h2>
+        <p><strong style="color:#ff4a4a;">If none of the above solutions work, join our Discord community to report bugs and get direct help from the team:</strong></p>
+        <p style="text-align: center; margin-top: 15px;">
+        <iframe style="margin-top:10px" src="https://discord.com/widget?id=1302694379299016764&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+        </p>
+
+        <hr style="margin-top:10px;">
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 ReviveMii</p>
+    <p onclick="startloading();"><a href="/privacy.html">Privacy Policy</a></p>
+    <p onclick="startloading();"><a href="/discord">Discord</a></p>
+    <p onclick="startloading();"><a href="https://github.com/ReviveMii">GitHub</a></p>
+    <p onclick="startloading();"><a href="https://www.youtube.com/@ReviveMii">YouTube</a></p>
+  </footer>
+
+  <script src="https://assetscdn.revivemii.xyz/misc/wii/cursor.js"></script>
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/docs.js"></script>
+
+</body>
+</html>
