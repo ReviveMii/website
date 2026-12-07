@@ -8,7 +8,11 @@
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <meta name="description" content="Watch YouTube Videos on your Wii in the YouTube Channel!">
   <audio src="/assets/youtube.mp3" autoplay="" preload></audio>
-  <script>alert("If RiiviveTube isn't working for you at the moment, it's probably because Wiimmfi is offline (RiiviveTube relies on Wiimmfi for some of its features). Join our Discord for more information.");</script>
+  <script>
+    function a() { if (!document.hidden) { alert("If RiiviveTube isn't working for you at the moment, it's probably because Wiimmfi is offline (RiiviveTube relies on Wiimmfi for some of its features). Join our Discord for more information."); document.removeEventListener("visibilitychange", a); } }
+    a();
+    document.addEventListener("visibilitychange", a);
+  </script>
 </head>
 <body>
   <div id="loadicon" style="display:none;  width:40px; height:40px; position:fixed;top:8px;left:8px; overflow:hidden;z-index:1050;"  >
